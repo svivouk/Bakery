@@ -1,4 +1,7 @@
-package com.example.bakery.presentation.ui.theme
+package com.example.bakery.common.ui.theme
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val primaryLight = Color(0xFF35618E)
@@ -217,6 +220,27 @@ val surfaceContainerDarkHighContrast = Color(0xFF2E3035)
 val surfaceContainerHighDarkHighContrast = Color(0xFF393B40)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF44474C)
 
+
+@Composable
+fun outfieledColors(): TextFieldColors {
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = onSurfaceLight,
+        unfocusedTextColor = onSurfaceLight,
+        focusedBorderColor = primaryLight,
+        unfocusedBorderColor = outlineLight,
+        focusedLabelColor = primaryLight,
+        unfocusedLabelColor = onSurfaceLight,
+        cursorColor = primaryLight,
+        errorTextColor = errorLight,
+        errorLabelColor = errorLight,
+        errorCursorColor = errorLight,
+        errorPrefixColor = errorLight,
+        errorBorderColor = errorLight,
+        errorSuffixColor = errorLight,
+        errorSupportingTextColor = errorLight
+    )
+    return fieldColors
+}
 
 
 

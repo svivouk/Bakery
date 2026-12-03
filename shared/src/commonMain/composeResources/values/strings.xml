@@ -45,5 +45,16 @@
     <string name="login_show">Show</string>
     <string name="login_error_auth">Sign-in failed. Try again</string>
     <string name="login_sign_in">Sign in</string>
+    <string name="login_footer_title">PlaceHolder</string>
+    <string name="login_footer_address">PLaceHolder</string>
+    <string name="login_no_account">Don't have an Atelier account yet? </string>
+    <string name="login_create">Create an account</string>
+    <string name="login_sms">sms</string>
+    <string name="login_remember">Remember password</string>
+    <string name="login_forgot">Forgot password?</string>
+    <string name="login_pass_link">passlink</string>
+    <string name="login_chip">chip</string>
+    <string name="login_top_caption">Login</string>
+    <string name="login_brand">TODO</string>
 
 </resources>

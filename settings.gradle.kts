@@ -16,6 +16,9 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        versionCatalogs {
+            create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.1")
+        }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -24,6 +27,7 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+
     }
 }
 

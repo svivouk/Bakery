@@ -6,6 +6,7 @@ android-targetSdk = "37"
 androidx-activity = "1.13.0"
 androidx-appcompat = "1.8.0"
 androidx-core = "1.19.1"
+ksafe = "3.2.0"
 androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.0"
 androidx-testExt = "1.3.0"
@@ -16,6 +17,8 @@ koin = "4.2.2"
 kotlin = "2.4.21"
 kotlin-wrappers = "2026.10.5"
 kotlinx-coroutines = "1.11.0"
+material3-adaptive = "1.3.0"
+kotlinx-collections-immutable = "0.5.2"
 ktor = "3.6.0"
 material3 = "1.12.0-alpha03"
 multiplatformSettingsNoArg = "1.3.0"
@@ -31,6 +34,7 @@ kotlinx-serialization = "1.12.0"
 
 
 [libraries]
+compose-material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 #noinspection SimilarGradleDependency
 nav3-ui-kmp = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3-kmp" }
@@ -51,6 +55,7 @@ koin-compose = { module = "io.insert-koin:koin-compose" }
 koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 #noinspection SimilarGradleDependency
+kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
 mpp-settings-no-arg = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatform-settings" }
 #noinspection SimilarGradleDependency
 mpp-settings-coroutines = { module = "com.russhwolf:multiplatform-settings-coroutines", version.ref = "multiplatform-settings" }
@@ -82,7 +87,10 @@ ktor-client-darwin              = { module = "io.ktor:ktor-client-darwin", versi
 jetbrains-material3-adaptiveNavigation3 = { module = "org.jetbrains.compose.material3.adaptive:adaptive-navigation3", version.ref = "compose-multiplatform-adaptive" }
 #noinspection SimilarGradleDependency
 jetbrains-lifecycle-viewmodelNavigation3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "compose-multiplatform-lifecycle" }
-
+ksafe = { module = "eu.anifantakis:ksafe", version.ref = "ksafe" }
+ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 
 
 [plugins]

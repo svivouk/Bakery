@@ -11,6 +11,7 @@ data class LoginState(
     val isPasswordVisible: Boolean = false,
     val isLoading: Boolean = false,
     val authError: Boolean = false,
+    val rememberMe: Boolean = true,
 )
 
 sealed interface LoginIntent {
@@ -18,6 +19,7 @@ sealed interface LoginIntent {
     data class PasswordChanged(val value: String) : LoginIntent
     data object TogglePasswordVisibility : LoginIntent
     data object SignInClicked : LoginIntent
+    data class RememberMeChanged(val value: Boolean) : LoginIntent
 }
 
 sealed interface LoginEffect {

@@ -33,6 +33,8 @@ class LoginViewModel internal constructor(
             is LoginIntent.PasswordChanged -> _state.update {
                 it.copy(password = intent.value, passwordError = null, authError = false)
             }
+            is LoginIntent.RememberMeChanged -> _state.update {
+                it.copy(rememberMe = intent.value) }
             LoginIntent.TogglePasswordVisibility -> _state.update {
                 it.copy(isPasswordVisible = !it.isPasswordVisible)
             }

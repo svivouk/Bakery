@@ -56,6 +56,8 @@ kotlin {
         commonMain.dependencies {
             api(project.dependencies.platform(libs.koin.bom))
             api(libs.koin.core)
+            api(ktorLibs.client.engineDefaults)
+            implementation(libs.kotlinx.coroutines.core)
             implementation(libs.mpp.settings.no.arg)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
@@ -76,6 +78,8 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.settings.coroutines)
+            implementation(libs.compose.material3.adaptive)
+            implementation(libs.kotlinx.collections.immutable)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -89,3 +93,4 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+

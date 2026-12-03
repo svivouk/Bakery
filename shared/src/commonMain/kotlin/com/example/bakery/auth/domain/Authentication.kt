@@ -8,10 +8,8 @@ interface AuthRepository {
     suspend fun signIn(username: String, password: String): Result<Unit>
 }
 
-
 class FakeAuthRepository : AuthRepository {
     override suspend fun signIn(username: String, password: String): Result<Unit> {
-        delay(800)
         return Result.success(Unit)
     }
 }

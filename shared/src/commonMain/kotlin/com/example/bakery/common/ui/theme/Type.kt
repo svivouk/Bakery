@@ -1,4 +1,4 @@
-package com.example.bakery.presentation.ui.theme
+package com.example.bakery.common.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
