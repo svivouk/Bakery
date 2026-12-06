@@ -32,4 +32,8 @@
     </plurals>
 
     <string name="home_placeholder">Тут буде екран каталогу.</string>
+    <string name="login_error_taken">Такий обліковий запис уже існує</string>
+    <string name="login_error_network">Немає зʼєднання з сервером. Перевірте мережу</string>
+    <string name="login_error_server">Помилка сервера. Спробуйте пізніше</string>
+    <string name="login_error_unknown">Щось пішло не так. Спробуйте ще раз</string>
 </resources>

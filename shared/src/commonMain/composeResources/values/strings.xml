@@ -57,4 +57,8 @@
     <string name="login_top_caption">Login</string>
     <string name="login_brand">TODO</string>
 
+    <string name="login_error_taken">Account already exists</string>
+    <string name="login_error_network">No connection to the server. Check your network</string>
+    <string name="login_error_server">Server error. Try again later</string>
+    <string name="login_error_unknown">Something went wrong. Try again</string>
 </resources>

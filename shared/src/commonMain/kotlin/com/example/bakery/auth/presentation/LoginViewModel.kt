@@ -2,9 +2,10 @@ package com.example.bakery.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.bakery.auth.domain.SignInUseCase
-import com.example.bakery.auth.domain.ValidatePasswordUseCase
-import com.example.bakery.auth.domain.ValidateUsernameUseCase
+import com.example.bakery.auth.domain.AuthResult
+import com.example.bakery.auth.domain.usecase.LoginUseCase
+import com.example.bakery.auth.domain.usecase.ValidatePasswordUseCase
+import com.example.bakery.auth.domain.usecase.ValidateUsernameUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,7 +17,7 @@ import kotlinx.coroutines.launch
 class LoginViewModel internal constructor(
     private val validateUsername: ValidateUsernameUseCase,
     private val validatePassword: ValidatePasswordUseCase,
-    private val signIn: SignInUseCase,
+    private val signIn: LoginUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginState())
@@ -27,17 +28,10 @@ class LoginViewModel internal constructor(
 
     fun onIntent(intent: LoginIntent) {
         when (intent) {
-            is LoginIntent.UsernameChanged -> _state.update {
-                it.copy(username = intent.value, usernameError = null, authError = false)
-            }
-            is LoginIntent.PasswordChanged -> _state.update {
-                it.copy(password = intent.value, passwordError = null, authError = false)
-            }
-            is LoginIntent.RememberMeChanged -> _state.update {
-                it.copy(rememberMe = intent.value) }
-            LoginIntent.TogglePasswordVisibility -> _state.update {
-                it.copy(isPasswordVisible = !it.isPasswordVisible)
-            }
+            is LoginIntent.UsernameChanged -> _state.update { it.copy(username = intent.value, usernameError = null) }
+            is LoginIntent.PasswordChanged -> _state.update { it.copy(password = intent.value, passwordError = null) }
+            is LoginIntent.RememberMeChanged -> _state.update { it.copy(rememberMe = intent.value) }
+            LoginIntent.TogglePasswordVisibility -> _state.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
             LoginIntent.SignInClicked -> submit()
         }
     }
@@ -54,10 +48,11 @@ class LoginViewModel internal constructor(
         }
 
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, authError = false) }
-            signIn(current.username.trim(), current.password)
-                .onSuccess { _effect.send(LoginEffect.NavigateToHome) }
-                .onFailure { _state.update { s -> s.copy(authError = true) } }
+            _state.update { it.copy(isLoading = true) }
+            when (val result = signIn(current.username.trim(), current.password)) {
+                is AuthResult.Success -> _effect.send(LoginEffect.NavigateToHome)
+                is AuthResult.Failure -> _effect.send(LoginEffect.ShowError(result.error))
+            }
             _state.update { it.copy(isLoading = false) }
         }
     }

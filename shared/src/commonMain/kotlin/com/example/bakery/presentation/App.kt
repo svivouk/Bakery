@@ -14,7 +14,6 @@ import com.example.bakery.common.ui.theme.AppTheme
 import org.koin.compose.KoinContext
 import org.koin.compose.viewmodel.koinViewModel
 
-const val DEFAULT_API_BASE_URL = "http://localhost:5065"
 @Composable
 @Preview
 fun App() = KoinContext {
@@ -29,6 +28,8 @@ fun App() = KoinContext {
                 }
             StartDestination.Onboarding -> AppNavigation(start = OnboardingRoute)
             StartDestination.Login -> AppNavigation(start = LoginRoute)
+            StartDestination.Home -> AppNavigation(start = HomeRoute)
         }
     }
+
 }

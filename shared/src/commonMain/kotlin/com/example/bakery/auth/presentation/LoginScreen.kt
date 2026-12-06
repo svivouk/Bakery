@@ -28,6 +28,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -50,6 +52,10 @@ import androidx.compose.ui.unit.dp
 import bakery.shared.generated.resources.Res
 import bakery.shared.generated.resources.authbanne
 import bakery.shared.generated.resources.login_error_auth
+import bakery.shared.generated.resources.login_error_network
+import bakery.shared.generated.resources.login_error_server
+import bakery.shared.generated.resources.login_error_taken
+import bakery.shared.generated.resources.login_error_unknown
 import bakery.shared.generated.resources.login_error_password_digit
 import bakery.shared.generated.resources.login_error_password_empty
 import bakery.shared.generated.resources.login_error_password_letter
@@ -64,10 +70,10 @@ import bakery.shared.generated.resources.login_sign_in
 import bakery.shared.generated.resources.login_subtitle
 import bakery.shared.generated.resources.login_title
 import bakery.shared.generated.resources.login_username
+import com.example.bakery.auth.domain.AuthError
 import com.example.bakery.auth.domain.PasswordError
 import com.example.bakery.auth.domain.UsernameError
 import com.example.bakery.common.ui.PageIllustration
-import com.example.bakery.common.ui.theme.errorLight
 import com.example.bakery.common.ui.theme.onPrimaryContainerDark
 import com.example.bakery.common.ui.theme.onSurfaceLight
 import com.example.bakery.common.ui.theme.outfieledColors
@@ -78,6 +84,7 @@ import com.example.bakery.common.ui.theme.surfaceLight
 import com.example.bakery.onboarding.presentation.isTwoPaneLayout
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -86,9 +93,6 @@ private val SinglePaneMaxWidth = 480.dp
 private val TwoPaneFormMaxWidth = 420.dp
 private val TwoPaneHeaderMaxWidth = 400.dp
 
-// ---------------------------------------------------------------------------
-// Screen
-// ---------------------------------------------------------------------------
 
 @Composable
 fun LoginScreen(
@@ -97,11 +101,16 @@ fun LoginScreen(
     viewModel: LoginViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 LoginEffect.NavigateToHome -> onSignedIn()
+                is LoginEffect.ShowError -> {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    snackbarHostState.showSnackbar(getString(effect.error.toRes()))
+                }
             }
         }
     }
@@ -111,16 +120,21 @@ fun LoginScreen(
     val onTogglePassword = { viewModel.onIntent(LoginIntent.TogglePasswordVisibility) }
     val onSignIn = { viewModel.onIntent(LoginIntent.SignInClicked) }
 
-    if (isTwoPaneLayout()) {
-        LoginTwoPane(state, onUsernameChanged, onPasswordChanged, onTogglePassword, onSignIn, modifier)
-    } else {
-        LoginSinglePane(state, onUsernameChanged, onPasswordChanged, onTogglePassword, onSignIn, modifier)
+    Box(modifier = modifier.fillMaxSize()) {
+        if (isTwoPaneLayout()) {
+            LoginTwoPane(state, onUsernameChanged, onPasswordChanged, onTogglePassword, onSignIn)
+        } else {
+            LoginSinglePane(state, onUsernameChanged, onPasswordChanged, onTogglePassword, onSignIn)
+        }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(16.dp),
+        )
     }
 }
-
-// ---------------------------------------------------------------------------
-// Single pane: phone portrait, small tablet (ширина форми обмежена)
-// ---------------------------------------------------------------------------
 
 @Composable
 private fun LoginSinglePane(
@@ -162,11 +176,6 @@ private fun LoginSinglePane(
         }
     }
 }
-
-// ---------------------------------------------------------------------------
-// Two pane: tablet / desktop / phone landscape
-// Ліворуч – заголовок, праворуч – форма (прокручується при появі клавіатури)
-// ---------------------------------------------------------------------------
 
 @Composable
 private fun LoginTwoPane(
@@ -231,9 +240,7 @@ private fun LoginTwoPane(
 
 
 
-// ---------------------------------------------------------------------------
-// Shared building blocks
-// ---------------------------------------------------------------------------
+
 
 @Composable
 private fun LoginHeader(
@@ -333,14 +340,6 @@ private fun LoginForm(
             shape = CircleShape,
         )
 
-        if (state.authError) {
-            Text(
-                text = stringResource(Res.string.login_error_auth),
-                color = errorLight,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-
         Button(
             onClick = {
                 focusManager.clearFocus()
@@ -381,4 +380,12 @@ private fun PasswordError.toRes(): StringResource = when (this) {
     PasswordError.TooShort -> Res.string.login_error_password_short
     PasswordError.NoLetter -> Res.string.login_error_password_letter
     PasswordError.NoDigit -> Res.string.login_error_password_digit
+}
+
+private fun AuthError.toRes(): StringResource = when (this) {
+    AuthError.InvalidCredentials, AuthError.SessionExpired -> Res.string.login_error_auth
+    AuthError.EmailAlreadyTaken -> Res.string.login_error_taken
+    AuthError.Network -> Res.string.login_error_network
+    AuthError.Server -> Res.string.login_error_server
+    AuthError.Unknown -> Res.string.login_error_unknown
 }
