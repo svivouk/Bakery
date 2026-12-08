@@ -2,7 +2,7 @@ package com.example.bakery.onboarding.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.bakery.onboarding.data.CatalogApi
+import com.example.bakery.common.CatalogApi
 import com.example.bakery.onboarding.domain.onboarding.save.SaveOnboardingCompletedUseCase
 import io.ktor.utils.io.CancellationException
 import kotlinx.coroutines.channels.Channel

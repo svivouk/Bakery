@@ -13,7 +13,7 @@ import bakery.shared.generated.resources.about_3_title
 import bakery.shared.generated.resources.about_4_text
 import bakery.shared.generated.resources.about_4_title
 import bakery.shared.generated.resources.compose_multiplatform
-import com.example.bakery.onboarding.data.ProductListItem
+import com.example.bakery.common.ProductListItem
 import org.jetbrains.compose.resources.DrawableResource
 
 import org.jetbrains.compose.resources.StringResource

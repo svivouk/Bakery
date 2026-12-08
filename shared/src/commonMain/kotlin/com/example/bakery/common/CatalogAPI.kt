@@ -1,4 +1,4 @@
-package com.example.bakery.onboarding.data
+package com.example.bakery.common
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -43,8 +43,13 @@ class CatalogApi(
             parameter("pageSize", pageSize)
         }.body<PagedResult<ProductListItem>>().items
 
-    fun close() = client.close()
+    suspend fun productsPage(page: Int, pageSize: Int): PagedResult<ProductListItem> =
+        client.get("${baseUrl.trimEnd('/')}/api/products") {
+            parameter("page", page)
+            parameter("pageSize", pageSize)
+        }.body()
 
+    fun close() = client.close()
 }
 
 fun createHttpClient(): HttpClient = HttpClient {
