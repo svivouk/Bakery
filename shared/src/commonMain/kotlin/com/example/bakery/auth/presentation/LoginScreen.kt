@@ -32,6 +32,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalSlider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -224,8 +225,7 @@ private fun LoginTwoPane(
                 LoginHeader(
                     align = TextAlign.Start,
                     large = true,
-                    modifier = Modifier.widthIn(max = TwoPaneHeaderMaxWidth),
-                )
+                    modifier = Modifier.widthIn(max = TwoPaneHeaderMaxWidth),)
                 LoginForm(
                     state = state,
                     onUsernameChanged = onUsernameChanged,

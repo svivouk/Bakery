@@ -15,7 +15,6 @@ data class LoginState(
     val rememberMe: Boolean = true,
 )
 
-/** MVI: Intent */
 sealed interface LoginIntent {
     data class UsernameChanged(val value: String) : LoginIntent
     data class PasswordChanged(val value: String) : LoginIntent
@@ -24,7 +23,6 @@ sealed interface LoginIntent {
     data class RememberMeChanged(val value: Boolean) : LoginIntent
 }
 
-/** MVI: one-shot events (navigation, snackbar) */
 sealed interface LoginEffect {
     data object NavigateToHome : LoginEffect
     data class ShowError(val error: AuthError) : LoginEffect

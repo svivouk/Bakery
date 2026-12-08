@@ -8,6 +8,5 @@ import kotlinx.coroutines.launch
 class HomeViewModel internal constructor(
     private val logout: LogoutUseCase,
 ) : ViewModel() {
-    // AuthState becomes Unauthenticated -> AppNavigation redirects to Login
     fun onLogout() { viewModelScope.launch { logout() } }
 }

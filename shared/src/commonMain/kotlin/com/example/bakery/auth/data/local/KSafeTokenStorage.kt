@@ -7,7 +7,7 @@ import kotlinx.coroutines.sync.withLock
 
 internal class KSafeTokenStorage(private val ksafe: KSafe) : TokenStorage {
 
-    private val mutex = Mutex()
+    private val mutex = Mutex() //дозволяє лише одному потоку одночасно отримувати доступ до спільного ресурсу
     private var cache: AuthTokens? = null
     private var loaded = false
 
