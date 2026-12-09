@@ -30,6 +30,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = maxWidth >= TwoPaneBreakpoint
+        val savedIds by viewModel.savedIds.collectAsState()
 
         val list: @Composable (Modifier) -> Unit = { modifier ->
             ProductListPane(
@@ -38,6 +39,8 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
                 selectedCategory = category,
                 onCategory = viewModel::onCategory,
                 selectedId = selected?.id,
+                savedIds = savedIds,
+                onToggleSaved = viewModel::onToggleSaved,
                 onItemClick = { viewModel.onSelect(it); detailOpen = true },
                 onRefresh = products::refresh,
                 onLogout = viewModel::onLogout,

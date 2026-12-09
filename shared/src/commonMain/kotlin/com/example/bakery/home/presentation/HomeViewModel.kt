@@ -9,6 +9,8 @@ import androidx.paging.cachedIn
 import androidx.paging.filter
 import androidx.paging.map
 import com.example.bakery.auth.domain.usecase.LogoutUseCase
+import com.example.bakery.data.useCase.ObserveSavedIdsUseCase
+import com.example.bakery.data.useCase.ToggleSavedProductUseCase
 import com.example.bakery.home.domain.GetProductsPageUseCase
 import com.example.bakery.home.domain.Product
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,8 +28,13 @@ import kotlinx.coroutines.launch
 class HomeViewModel internal constructor(
     private val getProductsPage: GetProductsPageUseCase,
     private val logout: LogoutUseCase,
+    private val observeSavedIds: ObserveSavedIdsUseCase,
+    private val toggleSaved: ToggleSavedProductUseCase,
 ) : ViewModel() {
+    val savedIds: StateFlow<Set<String>> =
+        observeSavedIds().stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
+    fun onToggleSaved(product: Product) { viewModelScope.launch { toggleSaved(product) } }
     private val pager: Flow<PagingData<Product>> = Pager(
         config = PagingConfig(
             pageSize = PAGE_SIZE,
@@ -38,7 +45,6 @@ class HomeViewModel internal constructor(
         pagingSourceFactory = { ProductsPagingSource(getProductsPage, PAGE_SIZE) },
     ).flow
 
-    // category tabs: collected from products as pages are loaded (API has no categories endpoint)
     private val knownCategories = MutableStateFlow<Set<String>>(emptySet())
     val categories: StateFlow<List<String>> = knownCategories
         .map { it.sorted() }

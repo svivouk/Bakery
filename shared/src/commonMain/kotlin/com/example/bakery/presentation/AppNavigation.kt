@@ -15,6 +15,7 @@ import com.example.bakery.auth.domain.AuthState
 import com.example.bakery.auth.domain.usecase.ObserveAuthStateUseCase
 import com.example.bakery.auth.presentation.LoginScreen
 import com.example.bakery.home.presentation.HomeScreen
+import com.example.bakery.main.MainScreen
 import com.example.bakery.onboarding.presentation.OnboardingScreen
 import org.koin.compose.koinInject
 
@@ -28,7 +29,6 @@ fun AppNavigation(start: NavKey) {
         backStack.add(route)
     }
 
-    // Logout or expired session (refresh rejected / no refresh token) -> back to Login.
     LaunchedEffect(authState) {
         if (authState is AuthState.Unauthenticated && backStack.lastOrNull() == HomeRoute) {
             replaceAllWith(LoginRoute)
@@ -45,7 +45,7 @@ fun AppNavigation(start: NavKey) {
         entryProvider = entryProvider {
             entry<OnboardingRoute> { OnboardingScreen(onFinished = { replaceAllWith(LoginRoute) }) }
             entry<LoginRoute> { LoginScreen(onSignedIn = { replaceAllWith(HomeRoute) }) }
-            entry<HomeRoute> { HomeScreen() }
+            entry<HomeRoute> { MainScreen() }
         },
     )
 }

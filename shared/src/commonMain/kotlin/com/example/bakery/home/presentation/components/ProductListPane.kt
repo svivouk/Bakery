@@ -82,10 +82,13 @@ fun ProductListPane(
     selectedCategory: String?,
     onCategory: (String?) -> Unit,
     selectedId: String?,
+    savedIds: Set<String>,
+    onToggleSaved: (Product) -> Unit,
     onItemClick: (Product) -> Unit,
     onRefresh: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
+
 ) {
     val refresh = products.loadState.refresh
     val append = products.loadState.append
@@ -139,7 +142,13 @@ fun ProductListPane(
                             key = products.itemKey { it.id },
                         ) { index ->
                             products[index]?.let { product ->
-                                ProductCard(product, selected = product.id == selectedId) { onItemClick(product) }
+                                ProductCard(
+                                    product = product,
+                                    selected = product.id == selectedId,
+                                    isSaved = product.id in savedIds,
+                                    onToggleSaved = { onToggleSaved(product) },
+                                    onClick = { onItemClick(product) },
+                                )
                             }
                         }
                         when (append) {
@@ -221,7 +230,7 @@ private fun CategoryTab(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ProductCard(product: Product, selected: Boolean, onClick: () -> Unit) {
+private fun ProductCard(product: Product, selected: Boolean, isSaved: Boolean,  onToggleSaved: () -> Unit, onClick: () -> Unit,) {
     Surface(
         color = primaryLight,
         shape = RoundedCornerShape(10.dp),
@@ -234,6 +243,12 @@ private fun ProductCard(product: Product, selected: Boolean, onClick: () -> Unit
                 Text(
                     stringResource(if (product.inStock) Res.string.home_available else Res.string.home_sold_out),
                     color = onPrimaryLight, fontSize = 11.sp, modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = if (isSaved) "♥" else "♡",
+                    color = onPrimaryLight,
+                    fontSize = 20.sp,
+                    modifier = Modifier.clip(CircleShape).clickable(onClick = onToggleSaved).padding(horizontal = 6.dp),
                 )
                 Text("₴" + formatPrice(product.price), color = onPrimaryLight, fontFamily = FontFamily.Serif, fontSize = 14.sp)
             }

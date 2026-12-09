@@ -124,12 +124,12 @@ fun ProductDetailPane(
                                 StepperButton("+") { if (quantity < 99) quantity++ }
                             }
                             Box(
-                                Modifier.weight(1f).clip(RoundedCornerShape(50)).background(onPrimaryLight)
+                                Modifier.weight(1f).clip(RoundedCornerShape(50)).background(primaryLight)
                                     .clickable(enabled = product.inStock) { onOrder(product, quantity) }
                                     .padding(vertical = 12.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(stringResource(Res.string.home_order), color = primaryLight, fontFamily = FontFamily.Serif, fontSize = 18.sp)
+                                Text(stringResource(Res.string.home_order), color = onPrimaryLight, fontFamily = FontFamily.Serif, fontSize = 18.sp)
                             }
                         }
                     }
