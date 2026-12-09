@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- English (default locale) -->
 <resources>
-    <string name="app_name">Bakery</string>
+    <string name="app_name">Sweet Corner</string>
 
     <string name="about_skip">Skip</string>
     <string name="about_next">Next</string>
@@ -61,4 +61,26 @@
     <string name="login_error_network">No connection to the server. Check your network</string>
     <string name="login_error_server">Server error. Try again later</string>
     <string name="login_error_unknown">Something went wrong. Try again</string>
+
+    <string name="home_title">Sweet Corner</string>
+    <string name="home_refresh">Refresh</string>
+    <string name="home_logout">Log out</string>
+    <string name="home_retry">Retry</string>
+    <string name="home_back">Back</string>
+    <string name="home_all">All</string>
+    <string name="home_available">Available</string>
+    <string name="home_sold_out">Sold out</string>
+    <string name="home_order">Order</string>
+    <string name="home_empty">No products yet</string>
+    <string name="home_select_item">Select a product</string>
+    <string name="home_error_network">No connection to the server. Check your network</string>
+    <string name="home_error_server">Server error. Try again later</string>
+    <string name="home_error_unauthorized">Session expired. Please sign in again</string>
+    <string name="home_error_unknown">Something went wrong. Try again</string>
+    <string name="product_price">Price: %1$s</string>
+    <string name="product_rating">Rating: %1$s</string>
+    <string name="product_reviews">Reviews: %1$d</string>
+    <string name="product_category">Category: %1$s</string>
+    <string name="product_in_stock">In stock</string>
+    <string name="product_out_of_stock">Out of stock</string>
 </resources>

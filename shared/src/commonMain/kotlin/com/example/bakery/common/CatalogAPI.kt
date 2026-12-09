@@ -49,7 +49,6 @@ class CatalogApi(
             parameter("pageSize", pageSize)
         }.body()
 
-    fun close() = client.close()
 }
 
 fun createHttpClient(): HttpClient = HttpClient {

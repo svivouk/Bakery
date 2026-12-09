@@ -49,6 +49,7 @@ internal fun createApiClient(
     refresher: TokenRefresher,
 ): HttpClient = HttpClient(engine) {
     baseSetup(config)
+    expectSuccess = true
     install(Auth) {
         bearer {
             loadTokens {

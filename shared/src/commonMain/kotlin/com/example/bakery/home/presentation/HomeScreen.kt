@@ -1,26 +1,59 @@
 package com.example.bakery.home.presentation
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.bakery.common.ui.theme.onPrimaryLight
-import com.example.bakery.common.ui.theme.primaryLight
+import androidx.compose.ui.unit.dp
+import androidx.paging.compose.collectAsLazyPagingItems
+import com.example.bakery.home.presentation.components.ProductDetailPane
+import com.example.bakery.home.presentation.components.ProductListPane
 import org.koin.compose.viewmodel.koinViewModel
+
+private val TwoPaneBreakpoint = 840.dp
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
-    Column(
-        modifier = Modifier.background(primaryLight).fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(text = "Placeholder for HomeScreen", color = onPrimaryLight)
-        Button(onClick = viewModel::onLogout) { Text("Log out") }
+    val products = viewModel.products.collectAsLazyPagingItems()
+    val categories by viewModel.categories.collectAsState()
+    val category by viewModel.category.collectAsState()
+    val selected by viewModel.selected.collectAsState()
+    var detailOpen by rememberSaveable { mutableStateOf(false) }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val twoPane = maxWidth >= TwoPaneBreakpoint
+
+        val list: @Composable (Modifier) -> Unit = { modifier ->
+            ProductListPane(
+                products = products,
+                categories = categories,
+                selectedCategory = category,
+                onCategory = viewModel::onCategory,
+                selectedId = selected?.id,
+                onItemClick = { viewModel.onSelect(it); detailOpen = true },
+                onRefresh = products::refresh,
+                onLogout = viewModel::onLogout,
+                modifier = modifier,
+            )
+        }
+
+        if (twoPane) {
+            Row(Modifier.fillMaxSize()) {
+                list(Modifier.width(480.dp).fillMaxHeight())
+                ProductDetailPane(product = selected, onBack = null, modifier = Modifier.weight(1f))
+            }
+        } else if (detailOpen && selected != null) {
+            ProductDetailPane(product = selected, onBack = { detailOpen = false })
+        } else {
+            list(Modifier.fillMaxSize())
+        }
     }
 }
