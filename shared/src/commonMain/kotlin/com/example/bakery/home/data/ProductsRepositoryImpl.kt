@@ -3,10 +3,10 @@ package com.example.bakery.home.data
 
 import com.example.bakery.common.ApiResult
 import com.example.bakery.common.CatalogApi
-import com.example.bakery.common.ProductListItem
 import com.example.bakery.common.safeRequest
 import com.example.bakery.data.dao.ProductDao
 import com.example.bakery.data.mapper.toCategoryEntity
+import com.example.bakery.data.mapper.toDomain
 import com.example.bakery.data.mapper.toEntity
 import com.example.bakery.data.mapper.toStatsEntity
 import com.example.bakery.data.relation.CategoryWithProducts
@@ -51,26 +51,3 @@ internal class ProductsRepositoryImpl(
     }
 }
 
-private fun ProductListItem.toDomain() = Product(
-    id = productId,
-    name = name,
-    category = categoryName,
-    price = basePrice,
-    rating = avgRating,
-    reviewCount = reviewCount,
-    inStock = inStock,
-)
-
-private fun CategoryWithProducts.toDomain() = SavedCategory(
-    name = category.name,
-    products = products.map {
-        SavedProduct(
-            id = it.product.id,
-            name = it.product.name,
-            price = it.product.basePrice,
-            rating = it.stats.ratingTenths / 10.0,
-            inStock = it.product.inStock,
-            reviewCount = it.stats.reviewCount,
-        )
-    }
-)

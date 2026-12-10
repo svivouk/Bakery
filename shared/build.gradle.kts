@@ -18,8 +18,12 @@ kotlin {
     jvm()
     android {
        namespace = "com.example.bakery.shared"
-       compileSdk = libs.versions.android.compileSdk.get().toInt()
-       minSdk = libs.versions.android.minSdk.get().toInt()
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+            minSdk = libs.versions.android.minSdk.get().toInt()
+        }
     
        compilerOptions {
            jvmTarget = JvmTarget.JVM_11
@@ -100,8 +104,14 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.androidx.paging.testing)
+            implementation(libs.ktor.client.mock)
         }
-
+        jvmTest.dependencies {
+            implementation(libs.androidx.room3.testing)
+            implementation(libs.androidx.sqlite.bundled)
+        }
     }
 }
 

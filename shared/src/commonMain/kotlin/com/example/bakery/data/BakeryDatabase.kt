@@ -20,8 +20,7 @@ import com.example.bakery.data.migration.Migration2To3
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
-        AutoMigration(from = 2, to = 3, spec = Migration2To3::class),
-
+        AutoMigration(from = 2, to = 3, spec = Migration2To3::class)
     ]
 )
 @ConstructedBy(BakeryDatabaseConstructor::class)
