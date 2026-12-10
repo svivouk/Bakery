@@ -170,7 +170,7 @@ fun ProductListPane(
 }
 
 @Composable
-private fun TopBar(onRefresh: () -> Unit, onLogout: () -> Unit) {
+fun TopBar(onRefresh: () -> Unit, onLogout: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

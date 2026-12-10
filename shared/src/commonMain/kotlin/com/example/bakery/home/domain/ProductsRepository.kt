@@ -9,7 +9,8 @@ data class SavedProduct(
     val price: Double,
     val rating: Double,
     val reviewCount: Int,
-)
+    val inStock: Boolean,
+    )
 
 data class SavedCategory(
     val name: String,

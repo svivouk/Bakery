@@ -8,7 +8,7 @@ import com.example.bakery.home.domain.Product
 fun Product.toCategoryEntity() = CategoryEntity(name = category)
 
 fun Product.toEntity() = ProductEntity(
-    id = id, name = name, categoryName = category, price = price
+    id = id, name = name, categoryName = category, price = price, inStock = inStock
 )
 
 fun Product.toStatsEntity() = ProductStatsEntity(

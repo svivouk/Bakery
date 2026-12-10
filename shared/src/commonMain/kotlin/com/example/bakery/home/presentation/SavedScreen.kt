@@ -31,6 +31,7 @@ import com.example.bakery.common.ui.theme.onPrimaryLight
 import com.example.bakery.common.ui.theme.onSurfaceDark
 import com.example.bakery.common.ui.theme.primaryLight
 import com.example.bakery.common.ui.theme.scrimLight
+import com.example.bakery.home.presentation.components.TopBar
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -41,16 +42,9 @@ fun SavedScreen(viewModel: SavedViewModel = koinViewModel()) {
 
     Surface(Modifier.fillMaxSize(), color = onSurfaceDark) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            Text(
-                stringResource(Res.string.home_title),
-                fontSize = 36.sp,
-                fontFamily = FontFamily(Font(Res.font.CARMENCI)),
-                color = primaryLight,
-                modifier = Modifier.weight(1f),
-            )
             if (categories.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Немає збережених продуктів", color = scrimLight)
+                    Text("No favorites", color = scrimLight)
                 }
             } else {
                 LazyColumn(
@@ -90,11 +84,13 @@ fun SavedScreen(viewModel: SavedViewModel = koinViewModel()) {
                                             fontSize = 12.sp
                                         )
                                     }
+                                    Text(if (p.inStock) "In Stock " else "Out of Stcok ", color = onPrimaryLight, fontSize = 12.sp)
                                     Text(
                                         "₴" + formatPrice(p.price),
                                         color = onPrimaryLight,
                                         fontFamily = FontFamily.Serif
                                     )
+
                                 }
                             }
                         }
