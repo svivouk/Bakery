@@ -6,7 +6,7 @@ import androidx.room3.Transaction
 import androidx.room3.Update
 import androidx.room3.Upsert
 import com.example.bakery.data.CategoryEntity
-import com.example.bakery.data.ProductEntity
+import com.example.bakery.data.entity.ProductEntity
 import com.example.bakery.data.ProductStatsEntity
 import com.example.bakery.data.relation.CategoryWithProducts
 import com.example.bakery.data.relation.ProductWithStats

@@ -10,11 +10,17 @@ import com.example.bakery.data.dao.ProductDao
 import com.example.bakery.data.dao.ProductStatsDao
 import kotlinx.coroutines.Dispatchers
 import androidx.room3.AutoMigration
+import com.example.bakery.data.entity.ProductEntity
+import com.example.bakery.data.migration.Migration2To3
+
 @Database(
     entities = [CategoryEntity::class, ProductEntity::class, ProductStatsEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)]
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3, spec = Migration2To3::class)
+    ]
 )
 @ConstructedBy(BakeryDatabaseConstructor::class)
 abstract class BakeryDatabase : RoomDatabase() {

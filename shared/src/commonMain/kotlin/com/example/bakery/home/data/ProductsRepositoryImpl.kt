@@ -67,7 +67,7 @@ private fun CategoryWithProducts.toDomain() = SavedCategory(
         SavedProduct(
             id = it.product.id,
             name = it.product.name,
-            price = it.product.price,
+            price = it.product.basePrice,
             rating = it.stats.rating,
             inStock = it.product.inStock,
             reviewCount = it.stats.reviewCount,
