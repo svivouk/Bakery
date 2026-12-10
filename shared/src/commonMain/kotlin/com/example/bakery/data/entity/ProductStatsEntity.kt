@@ -4,7 +4,7 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.PrimaryKey
 import com.example.bakery.data.entity.ProductEntity
-
+import androidx.room3.Index
 @Entity(
     tableName = "product_stats",
     foreignKeys = [
@@ -14,10 +14,11 @@ import com.example.bakery.data.entity.ProductEntity
             childColumns = ["productId"],
             onDelete = ForeignKey.CASCADE
         )
-    ]
+    ],
+    indices = [Index("ratingTenths")]
 )
 data class ProductStatsEntity(
     @PrimaryKey val productId: String,
-    val rating: Double,
+    val ratingTenths: Int,
     val reviewCount: Int
 )
