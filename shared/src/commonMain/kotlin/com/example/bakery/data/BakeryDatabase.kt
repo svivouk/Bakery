@@ -9,11 +9,12 @@ import com.example.bakery.data.dao.CategoryDao
 import com.example.bakery.data.dao.ProductDao
 import com.example.bakery.data.dao.ProductStatsDao
 import kotlinx.coroutines.Dispatchers
-
+import androidx.room3.AutoMigration
 @Database(
     entities = [CategoryEntity::class, ProductEntity::class, ProductStatsEntity::class],
-    version = 1,
-    exportSchema = true
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)]
 )
 @ConstructedBy(BakeryDatabaseConstructor::class)
 abstract class BakeryDatabase : RoomDatabase() {
